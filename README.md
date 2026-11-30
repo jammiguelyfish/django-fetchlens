@@ -2,7 +2,7 @@
 
 A VS Code extension that reads the URLs your Django project really serves, lists them in a sidebar, and jumps from a route to the view that handles it.
 
-> **Status: 0.1.0.** Everything below works and is tested. See [Limits](#limits) for what it does not do yet.
+> **Status: 0.1.2.** Everything below works and is tested. See [Limits](#limits) for what it does not do yet.
 
 ## Features
 
