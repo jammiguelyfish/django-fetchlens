@@ -10,3 +10,4 @@ package-lock.json
 **/__pycache__/**
 **/*.pyc
 esbuild.mjs
+docs/**
