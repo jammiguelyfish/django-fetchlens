@@ -4,6 +4,8 @@ A VS Code extension that reads the URLs your Django project really serves, lists
 
 > **Status: 0.1.2.** Everything below works and is tested. See [Limits](#limits) for what it does not do yet.
 
+![Frontend fetch and axios calls labelled with the Django view that serves each one, and three calls that cannot work underlined](docs/screenshots/2-frontend-calls.png)
+
 ## Features
 
 - **Routes sidebar** (activity bar, "Django Routes"): every route, grouped by first path segment, with its HTTP methods and view. Django admin and other third-party routes are collapsed into their own group.
@@ -11,6 +13,10 @@ A VS Code extension that reads the URLs your Django project really serves, lists
 - **Go to route...**: a quick-pick search over URL, method and view name.
 - **Accurate methods**: read from class-based views, DRF `@api_view`, DRF viewset action maps, and `@require_POST` / `@require_http_methods`.
 - Refreshes a moment after you save a `urls.py`, `views.py` or settings file.
+
+![Routes sidebar listing each API route with its methods and view; clicking the borrow route opened BookViewSet.borrow](docs/screenshots/1-routes-sidebar.png)
+
+![Go to route search filtered to "books"](docs/screenshots/5-go-to-route.png)
 
 ## Frontend calls to views
 
@@ -40,6 +46,10 @@ Frontend calls that cannot work are underlined, so you find out in the editor in
 | Missing trailing slash | `Missing trailing slash: Django serves /api/v1/cart/. GET is redirected, but POST, PUT, PATCH and DELETE fail.` (with a quick fix) |
 
 Only URLs under a prefix your project owns (for example `/api/`) are checked, so calls to other sites and `/static/` never warn. Silence an intentional exception with `// fetchlens-ignore` on the same line or the line above, or change the level with `fetchlens.diagnostics` (`off`, `information`, `warning`, `error`).
+
+![The missing trailing slash warning shown inline, with all three warnings in the Problems panel](docs/screenshots/3-missing-slash.png)
+
+![The "Add the trailing slash" quick fix](docs/screenshots/4-quick-fix.png)
 
 ## How it works
 
